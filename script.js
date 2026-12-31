@@ -63,12 +63,17 @@ $('#receipt-email').textContent = PAYMENT_CONFIG.receiptEmail;
 const whatsappPhone = PAYMENT_CONFIG.whatsappPhone.replace(/\D/g, '');
 const whatsappOrder = $('#whatsapp-order');
 const whatsappHelp = $('#whatsapp-help');
+const helpWhatsappLink = $('#help-whatsapp-link');
 if (/^\d{10,15}$/.test(whatsappPhone)) {
   whatsappOrder.href = `https://wa.me/${whatsappPhone}`;
   whatsappOrder.setAttribute('aria-disabled', 'false');
+  const helpMessage = new URLSearchParams({ text: 'Hola, Mia Streetwear. Tengo una consulta sobre sus productos.' });
+  helpWhatsappLink.href = `https://wa.me/${whatsappPhone}?${helpMessage}`;
+  helpWhatsappLink.setAttribute('aria-disabled', 'false');
   whatsappHelp.textContent = 'Al continuar, se abrirá WhatsApp con el resumen del pedido para que lo envíes.';
 } else {
   whatsappHelp.textContent = 'Para activar WhatsApp, reemplaza whatsappPhone en PAYMENT_CONFIG por tu número con código de país, solo números.';
+  helpWhatsappLink.setAttribute('aria-disabled', 'true');
 }
 
 PRODUCTS.forEach((p, i) => {

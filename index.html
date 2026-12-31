@@ -27,6 +27,9 @@ section{border-bottom:var(--line);padding-block:46px}
 h1{font-size:clamp(44px,12.3vw,92px);margin:18px 0 26px;max-width:7.4em;line-height:.98}
 .hero p{max-width:34em;margin:0 0 30px}
 .big{background:var(--k);color:var(--y);padding:16px 26px;font-size:14.5px;min-height:52px}
+.help-whatsapp{display:inline-block;text-decoration:none;margin-top:14px}
+.help-whatsapp[aria-disabled=true]{opacity:.55;pointer-events:none}
+.help-whatsapp:focus-visible{outline:3px solid var(--k);outline-offset:2px}
 h2{font-size:clamp(27px,7.5vw,54px);margin-bottom:22px}
 .products h2{max-width:8em}
 .grid{display:grid;gap:22px;margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));max-width:100%}
@@ -93,7 +96,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
   <section data-view="ayuda"><div class="wrap">
     <h2>Ayuda</h2>
-    <div class="box">[Escribe aquí la información de ayuda: envíos, pagos, cambios y contacto]</div>
+    <div class="box">
+      <p>¿Tienes preguntas sobre productos, tallas, pagos o envíos? Escríbenos y con gusto te ayudamos.</p>
+      <a id="help-whatsapp-link" class="big help-whatsapp" target="_blank" rel="noopener noreferrer" aria-disabled="true">Contactar por WhatsApp</a>
+    </div>
   </div></section>
 
   <section class="cart" id="carrito" data-view="inicio productos"><div class="wrap">
