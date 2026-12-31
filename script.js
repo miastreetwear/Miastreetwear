@@ -120,25 +120,25 @@ $('#whatsapp-order').onclick = e => {
   const lines = cart.map((c, index) => {
     const product = PRODUCTS[c.p];
     const subtotal = c.qty * product.price;
-    return `${index + 1}. ${product.name}\n   • Talla: ${c.size}\n   • Cantidad: ${c.qty}\n   • Precio unitario: ${money(product.price)}\n   • Subtotal: ${money(subtotal)}`;
+    return `${index + 1} 👗 ${product.name}\n   📏 Talla: ${c.size}\n   🔢 Cantidad: ${c.qty}\n   💵 Precio unitario: ${money(product.price)}\n   🧾 Subtotal: ${money(subtotal)}`;
   });
   const total = cart.reduce((sum, c) => sum + c.qty * PRODUCTS[c.p].price, 0);
   const message = [
-    '¡Hola, Mia Streetwear! ✨',
+    '🛍️ ¡Hola, Mia Streetwear! ✨',
     'Quisiera confirmar el siguiente pedido:',
     '',
     ...lines,
     '',
-    `🛍️ Total de productos (sin envío): ${money(total)}`,
+    `💰 Total de productos (sin envío): ${money(total)}`,
     '',
-    'Por favor, confirmen la disponibilidad y el costo del envío.',
+    '🚚 Por favor, confirmen la disponibilidad y el costo del envío.',
     '',
-    'Mis datos:',
-    '• Nombre: [Escribe tu nombre]',
-    '• Ciudad y dirección de entrega: [Escribe tu ubicación]',
-    '• Método de pago: [Indica tu método de pago]',
+    '📝 Mis datos:',
+    '👤 Nombre: [Escribe tu nombre]',
+    '📍 Ciudad y dirección de entrega: [Escribe tu ubicación]',
+    '💳 Método de pago: [Indica tu método de pago]',
     '',
-    '¡Muchas gracias! 💛'
+    '💖 ¡Muchas gracias! 🥰'
   ].join('\n');
   whatsappOrder.href = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
 };
