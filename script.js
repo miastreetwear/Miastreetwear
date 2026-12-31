@@ -67,8 +67,8 @@ const helpWhatsappLink = $('#help-whatsapp-link');
 if (/^\d{10,15}$/.test(whatsappPhone)) {
   whatsappOrder.href = `https://wa.me/${whatsappPhone}`;
   whatsappOrder.setAttribute('aria-disabled', 'false');
-  const helpMessage = new URLSearchParams({ text: 'Hola, Mia Streetwear. Tengo una consulta sobre sus productos.' });
-  helpWhatsappLink.href = `https://wa.me/${whatsappPhone}?${helpMessage}`;
+  const helpMessage = encodeURIComponent('Hola, Mia Streetwear. Tengo una consulta sobre sus productos.');
+  helpWhatsappLink.href = `https://wa.me/${whatsappPhone}?text=${helpMessage}`;
   helpWhatsappLink.setAttribute('aria-disabled', 'false');
   whatsappHelp.textContent = 'Al continuar, se abrirá WhatsApp con el resumen del pedido para que lo envíes.';
 } else {
