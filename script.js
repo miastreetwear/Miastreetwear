@@ -63,7 +63,6 @@ $('#receipt-email').textContent = PAYMENT_CONFIG.receiptEmail;
 const whatsappPhone = PAYMENT_CONFIG.whatsappPhone.replace(/\D/g, '');
 const whatsappOrder = $('#whatsapp-order');
 const whatsappHelp = $('#whatsapp-help');
-const heartEmoji = '\u2764\uFE0F';
 if (/^\d{10,15}$/.test(whatsappPhone)) {
   whatsappOrder.href = `https://wa.me/${whatsappPhone}`;
   whatsappOrder.setAttribute('aria-disabled', 'false');
@@ -125,7 +124,7 @@ $('#whatsapp-order').onclick = e => {
   });
   const total = cart.reduce((sum, c) => sum + c.qty * PRODUCTS[c.p].price, 0);
   const message = [
-    `¡Hola, Mia Streetwear! ${heartEmoji}`,
+    '¡Hola, Mia Streetwear!',
     'Quisiera confirmar el siguiente pedido:',
     '',
     ...lines,
@@ -139,7 +138,7 @@ $('#whatsapp-order').onclick = e => {
     'Ciudad y dirección de entrega: [Escribe tu ubicación]',
     'Método de pago: [Indica tu método de pago]',
     '',
-    `¡Muchas gracias! ${heartEmoji}`
+    '¡Muchas gracias!'
   ].join('\n');
   const whatsappParams = new URLSearchParams({ text: message });
   whatsappOrder.href = `https://wa.me/${whatsappPhone}?${whatsappParams}`;
