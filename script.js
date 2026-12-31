@@ -124,7 +124,7 @@ $('#whatsapp-order').onclick = e => {
   });
   const total = cart.reduce((sum, c) => sum + c.qty * PRODUCTS[c.p].price, 0);
   const message = [
-    '¡Hola, Mia Streetwear!',
+    '¡Hola, Mia Streetwear! ✨',
     'Quisiera confirmar el siguiente pedido:',
     '',
     ...lines,
@@ -138,7 +138,7 @@ $('#whatsapp-order').onclick = e => {
     'Ciudad y dirección de entrega: [Escribe tu ubicación]',
     'Método de pago: [Indica tu método de pago]',
     '',
-    '¡Muchas gracias!'
+    '¡Muchas gracias!💫'
   ].join('\n');
   const whatsappParams = new URLSearchParams({ text: message });
   whatsappOrder.href = `https://wa.me/${whatsappPhone}?${whatsappParams}`;
