@@ -9,24 +9,10 @@ const PAYMENT_CONFIG = {
   methods: [
     {
       name: 'Pago móvil',
-      instructions: [
-        'Abre la app de tu banco y entra en Pago móvil.',
-        'Ingresa el monto en bolívares que te confirmemos.',
-        'Coloca los datos de abajo y confirma.'
-      ],
-      details: [['Banco', '[Tu banco]'], ['Teléfono', '[Teléfono de Pago móvil]'], ['Cédula o RIF', '[Cédula o RIF]']]
-    },
-    {
-      name: 'Transferencia',
-      instructions: [
-        'Haz una transferencia desde tu banco al número de cuenta.',
-        'Usa tu nombre como referencia y guarda el comprobante.'
-      ],
-      details: [['Banco', '[Tu banco]'], ['Cuenta', '[Número de cuenta]'], ['Titular', '[Nombre del titular]'], ['Cédula o RIF', '[Cédula o RIF]']]
+      details: [['Banco', 'Banesco'], ['Teléfono', '04140000000'], ['Cédula', '15533523']]
     },
     {
       name: 'Zelle',
-      instructions: ['Envía el monto en dólares al correo de abajo y guarda la confirmación.'],
       details: [['Correo', '[Correo de Zelle]']]
     },
     {
