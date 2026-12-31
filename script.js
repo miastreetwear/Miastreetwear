@@ -38,13 +38,15 @@ PAYMENT_CONFIG.methods.forEach(method => {
   const title = document.createElement('h3');
   title.textContent = method.name;
   card.appendChild(title);
-  const instructions = document.createElement('ol');
-  method.instructions.forEach(instruction => {
-    const item = document.createElement('li');
-    item.textContent = instruction;
-    instructions.appendChild(item);
-  });
-  card.appendChild(instructions);
+  if (method.instructions?.length) {
+    const instructions = document.createElement('ol');
+    method.instructions.forEach(instruction => {
+      const item = document.createElement('li');
+      item.textContent = instruction;
+      instructions.appendChild(item);
+    });
+    card.appendChild(instructions);
+  }
   if (method.details.length) {
     const details = document.createElement('div');
     details.className = 'payment-details';
