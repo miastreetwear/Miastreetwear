@@ -39,11 +39,12 @@ const PAYMENT_CONFIG = {
 
 const $ = s => document.querySelector(s);
 const money = n => '$' + n.toFixed(2);
-let cart = [];
 try {
-  const saved = JSON.parse(localStorage.getItem('mia-cart'));
-  if (Array.isArray(saved)) cart = saved.filter(i => PRODUCTS[i.p] && i.qty > 0);
-} catch (e) {}
+  localStorage.removeItem('mia-cart');
+} catch (error) {
+  console.warn('No se pudo limpiar el carrito guardado de una versión anterior.', error);
+}
+let cart = [];
 
 PAYMENT_CONFIG.methods.forEach(method => {
   const card = document.createElement('div');
@@ -109,7 +110,6 @@ PRODUCTS.forEach((p, i) => {
 function renderCart() {
   const box = $('#cart');
   $('#count').textContent = cart.reduce((t, c) => t + c.qty, 0);
-  try { localStorage.setItem('mia-cart', JSON.stringify(cart)); } catch (e) {}
   if (!cart.length) {
     box.textContent = 'Todavía no has añadido nada. Elige una talla y pulsa “Añadir al carrito”.';
     return;
